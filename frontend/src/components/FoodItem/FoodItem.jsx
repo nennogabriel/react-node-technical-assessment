@@ -11,14 +11,6 @@ const FoodItem = ({id,name,price,description,image}) => {
     <div className='food-item'>
         <div className="food-item-img-container">
             <img className='food-item-image' src={url+'/images/'+image} alt="" />
-            {
-                !cartItems[id] ? <img className='add' onClick={()=> addToCart(id)} src={assets.add_icon_white}/>: 
-                <div className="food-item-counter">
-                    <img onClick={()=>removeFromCart(id)} src={assets.remove_icon_red} alt="" />
-                    <p>{cartItems[id]}</p>
-                    <img onClick={()=>addToCart(id)}  src={assets.add_icon_green} alt="" />
-                </div>
-            }
         </div>
         <div className="food-item-info">
             <div className="food-item-name-rating">
@@ -26,7 +18,19 @@ const FoodItem = ({id,name,price,description,image}) => {
                 <img src={assets.rating_starts} alt="" />
             </div>
             <p className="food-item-desc">{description}</p>
-            <p className="food-item-price">${price}</p>
+            <div className="food-item-price-quantity">
+                <p className="food-item-price">${price}</p>
+                <div className="food-item-quantity-controls">
+                    {
+                        !cartItems[id] ? <button className='add-to-cart-btn' onClick={()=> addToCart(id)}>Add to Cart</button>: 
+                        <div className="food-item-counter">
+                            <button onClick={()=>removeFromCart(id)} className="quantity-btn remove-btn">-</button>
+                            <span className="quantity-number">{cartItems[id]}</span>
+                            <button onClick={()=>addToCart(id)} className="quantity-btn add-btn">+</button>
+                        </div>
+                    }
+                </div>
+            </div>
         </div>
     </div>
   )

@@ -10,6 +10,11 @@
 .food-item-image{
     width: 100%;
     border-radius: 15px 15px 0px 0px;
+    transition: transform 0.3s ease;
+}
+
+.food-item-image:hover{
+    transform: scale(1.05);
 }
 
 .food-item-info{
@@ -48,27 +53,78 @@
     position: relative;
 }
 
-.food-item-img-container .add{
-    width: 35px;
-    position: absolute;
-    bottom: 15px;
-    right: 15px;
+.food-item-price-quantity{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.food-item-quantity-controls{
+    display: flex;
+    align-items: center;
+}
+
+.add-to-cart-btn{
+    background-color: tomato;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
     cursor: pointer;
-    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+.add-to-cart-btn:hover{
+    background-color: #e63946;
 }
 
 .food-item-counter{
-    position: absolute;
-    bottom: 15px;
-    right: 15px;
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 6px;
-    border-radius: 50px;
-    background-color: white;
+    gap: 8px;
+    background-color: #f8f9fa;
+    border-radius: 20px;
+    padding: 4px 8px;
 }
 
-.food-item-counter img{
-    width: 30px;
+.quantity-btn{
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.remove-btn{
+    background-color: #ff6b6b;
+    color: white;
+}
+
+.remove-btn:hover{
+    background-color: #ff5252;
+}
+
+.add-btn{
+    background-color: #51cf66;
+    color: white;
+}
+
+.add-btn:hover{
+    background-color: #40c057;
+}
+
+.quantity-number{
+    font-weight: 600;
+    font-size: 16px;
+    min-width: 20px;
+    text-align: center;
 }
